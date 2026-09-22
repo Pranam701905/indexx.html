@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoomMate — Find Your Perfect Roommate</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fffaf3;
+            color: #18244d;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 25px;
+            font-weight: 800;
+            color: #17265b;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: #f6a742;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 23px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #303b62;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #e88b25;
+        }
+
+        .login {
+            border: 1px solid #17265b;
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        .signup {
+            background: #f2a33b;
+            color: white !important;
+            padding: 11px 22px;
+            border-radius: 25px;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 620px;
+            padding: 75px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background:
+                radial-gradient(circle at 85% 20%, #ffe0ad 0, transparent 30%),
+                #fffaf3;
+        }
+
+        .hero-text {
+            width: 52%;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #fff0d9;
+            color: #e58c27;
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5vw, 70px);
+            line-height: 1.05;
+            color: #17265b;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #ed982f;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.7;
+            color: #65708b;
+            max-width: 650px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            background: #f2a33b;
+            border: none;
+            color: white;
+            padding: 15px 28px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(242, 163, 59, .25);
+        }
+
+        .primary-btn:hover {
+            background: #e88e23;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            background: white;
+            border: 1px solid #ddd;
+            color: #17265b;
+            padding: 15px 28px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* HERO CARD */
+        .hero-card {
+            width: 390px;
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(32, 44, 83, .13);
+            transform: rotate(2deg);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .match {
+            background: #e8f8ed;
+            color: #2a9d55;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffc978, #ed982f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .profile h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .profile small {
+            color: #778099;
+        }
+
+        .details {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .detail {
+            background: #f8f8fb;
+            padding: 13px;
+            border-radius: 12px;
+        }
+
+        .detail span {
+            display: block;
+            color: #8991a6;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .detail strong {
+            font-size: 14px;
+            color: #202c55;
+        }
+
+        .view-profile {
+            width: 100%;
+            margin-top: 18px;
+            padding: 13px;
+            border: none;
+            background: #17265b;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* STATS */
+        .stats {
+            background: #17265b;
+            color: white;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 35px 7%;
+            text-align: center;
+        }
+
+        .stat h2 {
+            color: #f6a742;
+            font-size: 30px;
+        }
+
+        .stat p {
+            margin-top: 5px;
+            color: #d4d9e7;
+        }
+
+        /* SEARCH */
+        .search-section {
+            padding: 80px 7%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 38px;
+            color: #17265b;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: #737d95;
+            margin-bottom: 35px;
+            font-size: 16px;
+        }
+
+        .search-box {
+            max-width: 1050px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(25, 38, 75, .1);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) auto;
+            gap: 12px;
+        }
+
+        .input-group {
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            color: #737d95;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e0e2e8;
+            border-radius: 10px;
+            outline: none;
+            background: white;
+            color: #273354;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #f2a33b;
+        }
+
+        .search-btn {
+            align-self: end;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #f2a33b;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* FEATURES */
+        .features {
+            background: #fff;
+            padding: 80px 7%;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: 40px auto 0;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border-radius: 18px;
+            background: #fffaf3;
+            border: 1px solid #f1e8da;
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            background: #fff0d9;
+            color: #e89129;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            color: #17265b;
+        }
+
+        .feature-card p {
+            color: #707a91;
+            line-height: 1.6;
+        }
+
+        /* ROOMMATES */
+        .roommates {
+            padding: 80px 7%;
+            background: #f8f9fc;
+        }
+
+        .roommate-grid {
+            max-width: 1100px;
+            margin: 40px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .roommate-card {
+            background: white;
+            border-radius: 20px;
+            padding: 23px;
+            box-shadow: 0 5px 25px rgba(25, 38, 75, .07);
+        }
+
+        .roommate-head {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .roommate-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #ffe0ad;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        .roommate-card h3 {
+            color: #17265b;
+        }
+
+        .location {
+            font-size: 13px;
+            color: #858da1;
+            margin-top: 4px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 18px 0;
+        }
+
+        .tags span {
+            padding: 6px 9px;
+            border-radius: 20px;
+            background: #f0f2f7;
+            font-size: 11px;
+            color: #59627a;
+        }
+
+        .budget {
+            display: flex;
+            justify-content: space-between;
+            color: #68738c;
+            font-size: 13px;
+        }
+
+        .budget strong {
+            color: #e89129;
+        }
+
+        /* HOW IT WORKS */
+        .how {
+            padding: 80px 7%;
+            background: white;
+            text-align: center;
+        }
+
+        .steps {
+            max-width: 950px;
+            margin: 45px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .step {
+            position: relative;
+        }
+
+        .step-number {
+            width: 55px;
+            height: 55px;
+            margin: auto auto 17px;
+            border-radius: 50%;
+            background: #f2a33b;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            margin-bottom: 10px;
+            color: #17265b;
+        }
+
+        .step p {
+            color: #737d95;
+            line-height: 1.6;
+        }
+
+        /* CTA */
+        .cta {
+            margin: 60px 7%;
+            padding: 65px 30px;
+            border-radius: 28px;
+            background: #17265b;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #d3d8e6;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #101a40;
+            color: white;
+            padding: 45px 7%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        footer p {
+            color: #abb3c8;
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-links a {
+            color: #cdd2df;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                width: 100%;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-card {
+                width: 100%;
+                max-width: 390px;
+            }
+
+            .search-box {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .features-grid,
+            .roommate-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            nav {
+                padding: 14px 5%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .hero {
+                padding: 55px 5%;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .search-section,
+            .features,
+            .roommates,
+            .how {
+                padding: 60px 5%;
+            }
+
+            .search-box,
+            .features-grid,
+            .roommate-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+            }
+
+            .cta {
+                margin: 40px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">
+        <div class="logo-icon">⌂</div>
+        RoomMate
+    </div>
+
+    <div class="nav-links">
+        <a href="#find">Find Roommate</a>
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#about">About</a>
+        <a href="#" class="login" onclick="login()">Login</a>
+        <a href="#find" class="signup">Get Started</a>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-text">
+
+        <div class="tag">🏠 SMART ROOMMATE MATCHING</div>
+
+        <h1>
+            Find a Roommate<br>
+            Who <span>Fits Your Life.</span>
+        </h1>
+
+        <p>
+            Finding the right roommate shouldn't be stressful.
+            Match with people based on your budget, lifestyle,
+            location and personal preferences.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="primary-btn"
+                    onclick="document.getElementById('find').scrollIntoView()">
+                Find My Roommate →
+            </button>
+
+            <button class="secondary-btn"
+                    onclick="document.getElementById('how').scrollIntoView()">
+                How It Works
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- PROFILE PREVIEW -->
+    <div class="hero-card">
+
+        <div class="card-top">
+            <strong>Suggested Match</strong>
+            <div class="match">96% Match</div>
+        </div>
+
+        <div class="profile">
+
+            <div class="avatar">👩🏻</div>
+
+            <div>
+                <h3>Priya Sharma</h3>
+                <small>Student • Bengaluru</small>
+            </div>
+
+        </div>
+
+        <div class="details">
+
+            <div class="detail">
+                <span>BUDGET</span>
+                <strong>₹8,000 / month</strong>
+            </div>
+
+            <div class="detail">
+                <span>LOCATION</span>
+                <strong>Jayanagar</strong>
+            </div>
+
+            <div class="detail">
+                <span>LIFESTYLE</span>
+                <strong>Quiet & Clean</strong>
+            </div>
+
+            <div class="detail">
+                <span>ROOM TYPE</span>
+                <strong>Shared Room</strong>
+            </div>
+
+        </div>
+
+        <button class="view-profile" onclick="showProfile()">
+            View Profile
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+<section class="stats">
+
+    <div class="stat">
+        <h2>10K+</h2>
+        <p>Active Users</p>
+    </div>
+
+    <div class="stat">
+        <h2>8K+</h2>
+        <p>Successful Matches</p>
+    </div>
+
+    <div class="stat">
+        <h2>95%</h2>
+        <p>Match Satisfaction</p>
+    </div>
+
+</section>
+
+
+<!-- SEARCH -->
+<section class="search-section" id="find">
+
+    <h2 class="section-title">Find Your Perfect Match</h2>
+
+    <p class="section-subtitle">
+        Tell us what you're looking for and we'll help you find compatible roommates.
+    </p>
+
+    <div class="search-box">
+
+        <div class="input-group">
+            <label>LOCATION</label>
+
+            <select id="location">
+                <option value="">Select Location</option>
+                <option>Bengaluru</option>
+                <option>Jayanagar</option>
+                <option>Banashankari</option>
+                <option>BTM Layout</option>
+                <option>Koramangala</option>
+                <option>HSR Layout</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>MONTHLY BUDGET</label>
+
+            <select id="budget">
+                <option value="">Any Budget</option>
+                <option>₹5,000 - ₹7,000</option>
+                <option>₹7,000 - ₹10,000</option>
+                <option>₹10,000 - ₹15,000</option>
+                <option>₹15,000+</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>LIFESTYLE</label>
+
+            <select id="lifestyle">
+                <option value="">Any Lifestyle</option>
+                <option>Quiet</option>
+                <option>Social</option>
+                <option>Clean & Organized</option>
+                <option>Pet Friendly</option>
+                <option>Student Friendly</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>ROOM TYPE</label>
+
+            <select id="room">
+                <option value="">Any Room</option>
+                <option>Shared Room</option>
+                <option>Private Room</option>
+                <option>1 BHK</option>
+                <option>2 BHK</option>
+            </select>
+        </div>
+
+        <button class="search-btn" onclick="searchRoommates()">
+            Search
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="features" id="features">
+
+    <h2 class="section-title" style="text-align:center;">
+        Why Choose RoomMate?
+    </h2>
+
+    <p class="section-subtitle" style="text-align:center;">
+        More than just finding someone to share a room.
+    </p>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+
+            <h3>Smart Matching</h3>
+
+            <p>
+                Our matching system compares budget, location,
+                lifestyle and preferences to find compatible people.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+
+            <h3>Budget Friendly</h3>
+
+            <p>
+                Find roommates who fit your monthly rent budget
+                and make your accommodation more affordable.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+
+            <h3>Verified Profiles</h3>
+
+            <p>
+                View useful profile information before deciding
+                whether a roommate is right for you.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ROOMMATES -->
+<section class="roommates">
+
+    <h2 class="section-title" style="text-align:center;">
+        People Looking for Roommates
+    </h2>
+
+    <p class="section-subtitle" style="text-align:center;">
+        Explore some compatible profiles.
+    </p>
+
+    <div class="roommate-grid">
+
+        <div class="roommate-card">
+
+            <div class="roommate-head">
+                <div class="roommate-avatar">👨🏻</div>
+
+                <div>
+                    <h3>Rahul Kumar</h3>
+                    <div class="location">📍 Jayanagar, Bengaluru</div>
+                </div>
+            </div>
+
+            <div class="tags">
+                <span>Clean</span>
+                <span>Student</span>
+                <span>Non-Smoker</span>
+            </div>
+
+            <div class="budget">
+                <span>Monthly Budget</span>
+                <strong>₹7,000</strong>
+            </div>
+
+        </div>
+
+
+        <div class="roommate-card">
+
+            <div class="roommate-head">
+                <div class="roommate-avatar">👩🏻</div>
+
+                <div>
+                    <h3>Ananya Rao</h3>
+                    <div class="location">📍 BTM Layout</div>
+                </div>
+            </div>
+
+            <div class="tags">
+                <span>Quiet</span>
+                <span>Student</span>
+                <span>Clean</span>
+            </div>
+
+            <div class="budget">
+                <span>Monthly Budget</span>
+                <strong>₹8,500</strong>
+            </div>
+
+        </div>
+
+
+        <div class="roommate-card">
+
+            <div class="roommate-head">
+                <div class="roommate-avatar">👨🏻</div>
+
+                <div>
+                    <h3>Arjun Mehta</h3>
+                    <div class="location">📍 Koramangala</div>
+                </div>
+            </div>
+
+            <div class="tags">
+                <span>Social</span>
+                <span>Working</span>
+                <span>Pet Friendly</span>
+            </div>
+
+            <div class="budget">
+                <span>Monthly Budget</span>
+                <strong>₹10,000</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+
+    <h2 class="section-title">How It Works</h2>
+
+    <p class="section-subtitle">
+        Finding your roommate takes only three simple steps.
+    </p>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">1</div>
+
+            <h3>Create Your Profile</h3>
+
+            <p>
+                Add your location, budget, lifestyle
+                and roommate preferences.
+            </p>
+        </div>
+
+
+        <div class="step">
+            <div class="step-number">2</div>
+
+            <h3>Get Matched</h3>
+
+            <p>
+                Our system compares your preferences
+                with compatible roommate profiles.
+            </p>
+        </div>
+
+
+        <div class="step">
+            <div class="step-number">3</div>
+
+            <h3>Connect</h3>
+
+            <p>
+                View profiles, chat and decide
+                who could be your perfect roommate.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta">
+
+    <h2>Ready to Find Your Roommate?</h2>
+
+    <p>
+        Start your search today and find someone who matches your lifestyle.
+    </p>
+
+    <button class="primary-btn"
+            onclick="document.getElementById('find').scrollIntoView()">
+        Start Finding →
+    </button>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer id="about">
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo" style="color:white;">
+                <div class="logo-icon">⌂</div>
+                RoomMate
+            </div>
+
+            <p>
+                Making roommate searching simple,
+                safe and compatible.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#find">Find Roommate</a>
+            <a href="#features">Features</a>
+            <a href="#how">How It Works</a>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+    function searchRoommates() {
+
+        let
